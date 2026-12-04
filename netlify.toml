@@ -1,0 +1,17 @@
+# Static HTML/CSS/JS portfolio — no framework, no package manager, no build step.
+[build]
+  publish = "porto"
+  command = ""
+
+# The site has no index.html; serve the portfolio page at the root URL.
+[[redirects]]
+  from = "/"
+  to = "/porto.html"
+  status = 200
+
+# database.js references images as ./gambar/..., but the folder is named "Gambar".
+# Netlify paths are case-sensitive, so map the lowercase path to the real folder.
+[[redirects]]
+  from = "/gambar/*"
+  to = "/Gambar/:splat"
+  status = 200
