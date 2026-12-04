@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyek</title>
+  <meta name="theme-color" content="#04060A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060A'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Impact,sans-serif' text-anchor='middle' fill='%23BFD9F5'%3EAM%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F3F4FB;
+      --kartu: #FFFFFF;
+      --teks: #1B1F3B;
+      --teks-lembut: #5A6082;
+      --aksen: #3B4BDB;
+      --sorot: #3B4BDB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Montserrat", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--teks);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--aksen); outline-offset: 3px; }
+
+    .wadah { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 40px 0 72px; }
+    h2 { font-size: 1.3rem; font-weight: 800; margin: 32px 0 12px; }
+
+    .logo, h1, h2 { font-family: "Bebas Neue", "Montserrat", sans-serif; font-weight: 400; letter-spacing: 0.04em; }
+    h2 { font-size: 1.7rem; }
+
+    /* ===== MENU ATAS ===== */
+    header { padding: 20px 0; }
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { font-weight: 800; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav ul a { text-decoration: none; color: var(--teks-lembut); font-weight: 600; }
+    nav ul a:hover { color: var(--aksen); }
+
+    /* ===== DETAIL PROYEK ===== */
+    .kembali { display: inline-block; color: var(--aksen); font-weight: 600; text-decoration: none; margin-bottom: 20px; }
+    .kembali:hover { text-decoration: underline; }
+
+    .detail h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 24px;
+    }
+    .detail h1 span { background: linear-gradient(transparent 62%, var(--sorot) 62%); }
+
+    .detail-gambar {
+      width: 100%; max-height: 560px; object-fit: contain; display: block;
+      border-radius: 16px; border: 2px solid var(--teks); background: var(--kartu);
+    }
+    .detail-teks { color: var(--teks-lembut); font-size: 1.05rem; max-width: 65ch; margin-top: 24px; }
+
+    .fitur-daftar { margin-left: 22px; color: var(--teks-lembut); }
+    .fitur-daftar li { margin-bottom: 4px; padding-left: 4px; }
+    .fitur-daftar li::marker { color: var(--aksen); }
+
+    .skill-daftar { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+    .skill-daftar li {
+      background: var(--kartu); padding: 8px 18px; border-radius: 999px;
+      font-weight: 600; border: 2px solid var(--teks);
+    }
+
+    .navigasi-proyek {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 48px;
+    }
+    .tombol {
+      display: inline-block; padding: 12px 26px; border-radius: 999px;
+      font-weight: 600; text-decoration: none; border: 2px solid var(--teks);
+    }
+    .tombol:hover { background: var(--teks); color: var(--bg); }
+
+    .tidak-ada { padding: 48px 0; }
+    .tidak-ada p { color: var(--teks-lembut); margin: 12px 0 24px; }
+
+    /* ===== TOMBOL WHATSAPP MENGAMBANG ===== */
+    .wa { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 30;
+      width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #04060A; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .45); transition: transform .2s; }
+    .wa:hover { transform: scale(1.08); }
+    .wa:focus-visible { outline: 3px solid var(--aksen); outline-offset: 3px; }
+    .wa svg { width: 30px; height: 30px; }
+    @media (prefers-reduced-motion: reduce) { .wa { transition: none; } }
+
+    /* ===== ANIMASI HALUS ===== */
+    :root { --ease: cubic-bezier(.22, 1, .36, 1); }
+    @keyframes masuk { from { opacity: 0; transform: translateY(24px); } }
+    @keyframes denyut { to { transform: scale(1.7); opacity: 0; } }
+    .tombol { transition: background .25s, color .25s, border-color .25s, transform .3s var(--ease); }
+    .tombol:hover { transform: translateY(-2px); }
+    .wa { animation: masuk .8s var(--ease) 1.2s backwards; }
+    .wa::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; animation: denyut 2.6s ease-out 2s infinite; pointer-events: none; }
+    main { animation: masuk .7s var(--ease) backwards; }
+    .detail > * { animation: masuk .8s var(--ease) backwards; }
+    .detail > :nth-child(2) { animation-delay: .08s; }
+    .detail > :nth-child(3) { animation-delay: .16s; }
+    .detail > :nth-child(4) { animation-delay: .24s; }
+    .detail > :nth-child(n+5) { animation-delay: .32s; }
+    .kembali { transition: transform .3s var(--ease); }
+    .kembali:hover { transform: translateX(-4px); text-decoration: none; }
+    nav ul a { transition: color .25s; }
+
+    /* ===== UI TAMBAHAN: kategori, tombol demo/kode, pembesar gambar ===== */
+    .kategori { display: inline-block; margin: -8px 0 24px; padding: 2px 14px; border: 2px solid var(--teks); border-radius: 999px; font-size: .8rem; font-weight: 600; color: var(--teks-lembut); }
+    .gambar-btn { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 16px; cursor: zoom-in; }
+    .tautan-proyek { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .lightbox { border: 0; background: transparent; max-width: min(96vw, 1200px); max-height: 92vh; margin: auto; padding: 0; overflow: visible; }
+    .lightbox::backdrop { background: rgba(0, 0, 0, .88); }
+    .lightbox img { display: block; max-width: 100%; max-height: 92vh; margin: auto; border-radius: 12px; cursor: zoom-out; }
+    .lightbox .tutup { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: #000; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+
+    /* ===== STUDI KASUS: peran/tahun, teks blok, galeri tambahan ===== */
+    .meta { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 24px; }
+    .meta dt { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--teks-lembut); }
+    .meta dd { font-weight: 600; }
+    .teks-blok { color: var(--teks-lembut); max-width: 65ch; }
+    .galeri-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .galeri-detail .detail-gambar { height: 220px; }
+
+    /* ===== PERBANDINGAN SEBELUM / SESUDAH ===== */
+    .banding { position: relative; --p: 50%; border-radius: 16px; overflow: hidden; border: 2px solid var(--teks); }
+    .banding img { display: block; width: 100%; height: auto; }
+    .banding-atas { position: absolute; inset: 0; height: 100% !important; object-fit: cover; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+    .banding::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--p); width: 3px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+    .banding input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .banding:focus-within { outline: 3px solid var(--aksen); outline-offset: 3px; }
+    .banding-label { position: absolute; top: 10px; left: 10px; padding: 2px 10px; border-radius: 999px; background: rgba(0, 0, 0, .65); color: #fff; font-size: .7rem; font-weight: 600; pointer-events: none; }
+    .banding-label.kanan { left: auto; right: 10px; }
+
+    footer { text-align: center; padding: 32px 0; color: var(--teks-lembut); font-size: 0.9rem; }
+
+    @media (max-width: 640px) { section { padding: 24px 0 48px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .progres { display: none; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <noscript><p style="padding:48px 24px;text-align:center">Aktifkan JavaScript untuk melihat portofolio ini.</p></noscript>
+
+  <header>
+    <div class="wadah">
+      <nav>
+        <a class="logo" id="logo" href="porto.html"></a>
+        <ul id="menu"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wadah" id="isi"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wadah" id="footer-teks"></div>
+  </footer>
+
+  <script src="database.js"></script>
+  <script>
+    if (typeof database === "undefined") {
+      document.body.innerHTML = '<p style="padding:48px 24px;max-width:520px;margin:0 auto;font-family:sans-serif;color:inherit">Data portofolio tidak ditemukan. Pastikan file <b>database.js</b> berada di folder yang sama dengan halaman ini.</p>';
+      throw new Error("database.js tidak ditemukan");
+    }
+    function buat(tag, atribut, isi) {
+      const el = document.createElement(tag);
+      for (const k in (atribut || {})) {
+        if (k === "teks") el.textContent = atribut[k];
+        else el.setAttribute(k, atribut[k]);
+      }
+      (isi || []).forEach(function (anak) { el.appendChild(anak); });
+      return el;
+    }
+    function ambil(id) { return document.getElementById(id); }
+
+    // ----- Tema & situs (sama seperti porto.html) -----
+    document.documentElement.lang = database.situs.bahasa;
+    const t = database.tema;
+    const root = document.documentElement.style;
+    root.setProperty("--bg", t.bg);
+    root.setProperty("--kartu", t.kartu);
+    root.setProperty("--teks", t.teks);
+    root.setProperty("--teks-lembut", t.teksLembut);
+    root.setProperty("--aksen", t.aksen);
+    root.setProperty("--sorot", t.sorot);
+
+    // ----- Menu: semua tautan mengarah balik ke porto.html -----
+    ambil("logo").textContent = database.situs.namaLogo;
+    database.menu.forEach(function (m) {
+      ambil("menu").appendChild(
+        buat("li", {}, [buat("a", { href: "porto.html" + m.tautan, teks: m.teks })])
+      );
+    });
+
+    // ----- Cari proyek dari ?id=... di alamat halaman -----
+    const daftar = database.proyek.daftar;
+    const id = Number(new URLSearchParams(location.search).get("id"));
+    const indeks = daftar.findIndex(function (p) { return p.id === id; });
+    const isi = ambil("isi");
+
+    if (indeks === -1) {
+      document.title = "Proyek tidak ditemukan | " + database.situs.namaLengkap;
+      isi.appendChild(buat("div", { class: "tidak-ada" }, [
+        buat("h1", { teks: "Proyek tidak ditemukan" }),
+        buat("p", { teks: "Alamat proyek yang kamu buka tidak ada di database." }),
+        buat("a", { class: "tombol", href: "porto.html#proyek", teks: "Kembali ke daftar proyek" })
+      ]));
+    } else {
+      const p = daftar[indeks];
+      document.title = p.judul + " | " + database.situs.namaLengkap;
+
+      isi.appendChild(buat("a", { class: "kembali", href: "porto.html#proyek", teks: "\u2190 Kembali ke semua proyek" }));
+
+      // Pembesar gambar (klik gambar untuk memperbesar, klik lagi atau tekan Esc untuk menutup)
+      const dlgImg = buat("img", { src: p.gambar, alt: p.altGambar });
+      const dlg = buat("dialog", { class: "lightbox", "aria-label": p.judul }, [
+        dlgImg,
+        buat("button", { type: "button", class: "tutup", "aria-label": "Tutup", teks: "\u00D7" })
+      ]);
+      function perbesar(src, alt) { dlgImg.src = src; dlgImg.alt = alt; dlg.showModal(); }
+
+      const gambarBtn = buat("button", { class: "gambar-btn", type: "button", "aria-label": "Perbesar gambar: " + p.judul }, [
+        buat("img", { class: "detail-gambar", src: p.gambar, alt: p.altGambar })
+      ]);
+      const detail = buat("article", { class: "detail" }, [
+        buat("h1", { teks: p.judul }),
+        ...(p.kategori ? [buat("p", { class: "kategori", teks: p.kategori })] : []),
+        gambarBtn,
+        buat("p", { class: "detail-teks", teks: p.detail || p.deskripsi })
+      ]);
+
+      // Peran & tahun (opsional)
+      const meta = [["Peran", p.peran], ["Tahun", p.tahun]].filter(function (x) { return x[1]; });
+      if (meta.length) {
+        const dl = buat("dl", { class: "meta" });
+        meta.forEach(function (x) {
+          dl.appendChild(buat("div", {}, [buat("dt", { teks: x[0] }), buat("dd", { teks: String(x[1]) })]));
+        });
+        detail.insertBefore(dl, detail.querySelector(".detail-teks"));
+      }
+
+      // Studi kasus (opsional): masalah, proses, hasil
+      function blok(judul, el) { detail.appendChild(buat("h2", { teks: judul })); detail.appendChild(el); }
+      if (p.masalah) blok("Masalah", buat("p", { class: "teks-blok", teks: p.masalah }));
+      if (p.proses && p.proses.length) {
+        const ol = buat("ol", { class: "fitur-daftar" });
+        p.proses.forEach(function (x) { ol.appendChild(buat("li", { teks: x })); });
+        blok("Proses", ol);
+      }
+      if (p.hasil) blok("Hasil", buat("p", { class: "teks-blok", teks: p.hasil }));
+
+      // Tombol opsional: muncul kalau proyek punya field demo / kode di database.js
+      if (p.demo || p.kode) {
+        const baris = buat("div", { class: "tautan-proyek" });
+        if (p.demo) baris.appendChild(buat("a", { class: "tombol", href: p.demo, target: "_blank", rel: "noopener", teks: "Lihat demo" }));
+        if (p.kode) baris.appendChild(buat("a", { class: "tombol", href: p.kode, target: "_blank", rel: "noopener", teks: "Lihat kode" }));
+        detail.appendChild(baris);
+      }
+
+      if (p.fitur && p.fitur.length) {
+        detail.appendChild(buat("h2", { teks: "Yang bisa dilakukan" }));
+        const ul = buat("ul", { class: "fitur-daftar" });
+        p.fitur.forEach(function (f) { ul.appendChild(buat("li", { teks: f })); });
+        detail.appendChild(ul);
+      }
+
+      if (p.teknologi && p.teknologi.length) {
+        detail.appendChild(buat("h2", { teks: "Dibuat dengan" }));
+        const ul = buat("ul", { class: "skill-daftar" });
+        p.teknologi.forEach(function (x) { ul.appendChild(buat("li", { teks: x })); });
+        detail.appendChild(ul);
+      }
+
+      if (p.sebelum && p.sesudah) {
+        detail.appendChild(buat("h2", { teks: "Sebelum dan sesudah" }));
+        const geser = buat("input", { type: "range", min: "0", max: "100", value: "50", "aria-label": "Geser untuk membandingkan sebelum dan sesudah" });
+        const banding = buat("div", { class: "banding" }, [
+          buat("img", { src: p.sesudah.gambar, alt: p.sesudah.alt || "Sesudah" }),
+          buat("img", { class: "banding-atas", src: p.sebelum.gambar, alt: p.sebelum.alt || "Sebelum" }),
+          buat("span", { class: "banding-label", teks: "Sebelum" }),
+          buat("span", { class: "banding-label kanan", teks: "Sesudah" }),
+          geser
+        ]);
+        geser.addEventListener("input", function () { banding.style.setProperty("--p", geser.value + "%"); });
+        detail.appendChild(banding);
+      }
+
+      if (p.galeri && p.galeri.length) {
+        detail.appendChild(buat("h2", { teks: "Galeri" }));
+        const g = buat("div", { class: "galeri-detail" });
+        p.galeri.forEach(function (x) {
+          const alt = x.alt || p.judul;
+          const b = buat("button", { class: "gambar-btn", type: "button", "aria-label": "Perbesar gambar: " + alt }, [
+            buat("img", { class: "detail-gambar", src: x.gambar, alt: alt })
+          ]);
+          b.addEventListener("click", function () { perbesar(x.gambar, alt); });
+          g.appendChild(b);
+        });
+        detail.appendChild(g);
+      }
+
+      // Tombol proyek sebelumnya / berikutnya
+      const nav = buat("div", { class: "navigasi-proyek" });
+      const sebelum = daftar[indeks - 1];
+      const sesudah = daftar[indeks + 1];
+      nav.appendChild(sebelum
+        ? buat("a", { class: "tombol", href: "proyek.html?id=" + sebelum.id, teks: "\u2190 " + sebelum.judul })
+        : buat("span"));
+      if (sesudah) {
+        nav.appendChild(buat("a", { class: "tombol", href: "proyek.html?id=" + sesudah.id, teks: sesudah.judul + " \u2192" }));
+      }
+      detail.appendChild(nav);
+
+      isi.appendChild(detail);
+
+      document.body.appendChild(dlg);
+      gambarBtn.addEventListener("click", function () { perbesar(p.gambar, p.altGambar); });
+      dlg.addEventListener("click", function () { dlg.close(); });
+    }
+
+    // ----- Tombol WhatsApp kanan bawah (muncul kalau database.kontak.whatsapp.nomor terisi) -----
+    (function () {
+      const w = database.kontak.whatsapp;
+      const nomor = w && String(w.nomor || "").replace(/\D/g, "");
+      if (!nomor) return;
+      const a = buat("a", {
+        class: "wa", target: "_blank", rel: "noopener", "aria-label": "Chat lewat WhatsApp",
+        href: "https://wa.me/" + nomor + (w.pesan ? "?text=" + encodeURIComponent(w.pesan) : "")
+      });
+      a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>' +
+        '<g transform="translate(6.2 6.2) scale(.5)" stroke-width="3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></svg>';
+      document.body.appendChild(a);
+    })();
+
+    // ----- Footer -----
+    ambil("footer-teks").textContent =
+      "\u00A9 " + new Date().getFullYear() + " " +
+      database.situs.namaLengkap + ". " + database.footer.teks;
+  </script>
+
+</body>
+</html>
